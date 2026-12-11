@@ -16,7 +16,8 @@ function hitungIpk(nilai) {
 
 // Batas SKS semester berikutnya berdasarkan IPK (aturan contoh untuk latihan)
 function batasSks(ipk) {
-  if (ipk >= 3.0) return 24;
+  // Bug B: memakai '>' alih-alih '>=' sehingga IPK 3.00 tepat tidak mendapat 24 SKS
+  if (ipk > 3.0) return 24;
   if (ipk >= 2.5) return 21;
   if (ipk >= 2.0) return 18;
   return 15;
